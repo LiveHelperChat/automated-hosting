@@ -126,7 +126,7 @@ CREATE TABLE `lh_abstract_proactive_chat_invitation` (
   `trigger_id` int(11) NOT NULL,
   `bot_offline` tinyint(1) NOT NULL,
   PRIMARY KEY (`id`),
-  KEY `time_on_site_pageviews_siteaccess_position` (`time_on_site`,`pageviews`,`siteaccess`,`position`),
+  KEY `time_on_site_pageviews_siteaccess_position` (`time_on_site`,`pageviews`,`siteaccess`,`identifier`,`position`),
   KEY `identifier` (`identifier`),
   KEY `dep_id` (`dep_id`),
   KEY `tag` (`tag`),
@@ -295,11 +295,9 @@ CREATE TABLE `lh_chat_config` (
 
 INSERT INTO `lh_chat_config` (`identifier`, `value`, `type`, `explain`, `hidden`) VALUES
 ('application_name',	'a:6:{s:3:\"eng\";s:12:\"Live support\";s:3:\"lit\";s:12:\"Live support\";s:3:\"hrv\";s:0:\"\";s:3:\"esp\";s:0:\"\";s:3:\"por\";s:0:\"\";s:10:\"site_admin\";s:12:\"Live support\";}',	1,	'Support application name, visible in browser title.',	0),
-('chatbox_data',	'a:6:{i:0;b:0;s:20:\"chatbox_auto_enabled\";i:0;s:19:\"chatbox_secret_hash\";s:{chat_box_hash_length}:\"{chat_box_hash}\";s:20:\"chatbox_default_name\";s:7:\"Chatbox\";s:17:\"chatbox_msg_limit\";i:50;s:22:\"chatbox_default_opname\";s:7:\"Manager\";}',	0,	'Chatbox configuration',	1),
 ('customer_company_name',	'Live Support',	0,	'Your company name - visible in bottom left corner',	0),
 ('customer_site_url',	'#',	0,	'Your site URL address',	0),
 ('banned_ip_range','',0,'Which ip should not be allowed to chat',0),
-('disable_popup_restore',	'0',	0,	'Disable option in widget to open new window. 0 - no, 1 - restore icon will be hidden',	0),
 ('export_hash',	'{export_hash_chats}',	0,	'Chats export secret hash',	0),
 ('geo_data',	'a:5:{i:0;b:0;s:21:\"geo_detection_enabled\";i:1;s:22:\"geo_service_identifier\";s:8:\"max_mind\";s:23:\"max_mind_detection_type\";s:4:\"city\";s:22:\"max_mind_city_location\";s:37:\"var/external/geoip/GeoLite2-City.mmdb\";}',	0,	'',	1),
 ('geo_location_data',	'a:3:{s:4:\"zoom\";i:4;s:3:\"lat\";s:7:\"49.8211\";s:3:\"lng\";s:7:\"11.7835\";}',	0,	'',	1),
@@ -307,7 +305,6 @@ INSERT INTO `lh_chat_config` (`identifier`, `value`, `type`, `explain`, `hidden`
 ('message_seen_timeout',	'24',	0,	'Proactive message timeout in hours. After how many hours proactive chat mesasge should be shown again.',	0),
 ('pro_active_invite',	'1',	0,	'Is pro active chat invitation active. Online users tracking also has to be enabled',	0),
 ('pro_active_limitation',	'-1',	0,	'Pro active chats invitations limitation based on pending chats, (-1) do not limit, (0,1,n+1) number of pending chats can be for invitation to be shown.',	0),
-('pro_active_show_if_offline',	'0',	0,	'Should invitation logic be executed if there is no online operators, 0 - no, 1 - yes',	0),
 ('reopen_chat_enabled',	'0',	0,	'Reopen chat functionality enabled, 0 - No, 1 - Yes',	0),
 ('run_departments_workflow',	'0',	0,	'Should cronjob run departments tranfer workflow, even if user leaves a chat, 0 - no, 1 - yes',	0),
 ('run_unaswered_chat_workflow',	'0',	0,	'Should cronjob run unanswered chats workflow and execute unaswered chats callback, 0 - no, any other number bigger than 0 is a minits how long chat have to be not accepted before executing callback.',	0),
@@ -315,8 +312,7 @@ INSERT INTO `lh_chat_config` (`identifier`, `value`, `type`, `explain`, `hidden`
 ('start_chat_data',	'a:80:{i:0;b:0;s:21:\"name_visible_in_popup\";b:0;s:27:\"name_visible_in_page_widget\";b:0;s:19:\"name_require_option\";s:8:\"required\";s:22:\"email_visible_in_popup\";b:0;s:28:\"email_visible_in_page_widget\";b:0;s:20:\"email_require_option\";s:8:\"required\";s:24:\"message_visible_in_popup\";b:1;s:30:\"message_visible_in_page_widget\";b:1;s:22:\"message_require_option\";s:8:\"required\";s:22:\"phone_visible_in_popup\";b:0;s:28:\"phone_visible_in_page_widget\";b:0;s:20:\"phone_require_option\";s:8:\"required\";s:21:\"force_leave_a_message\";b:0;s:29:\"offline_name_visible_in_popup\";b:1;s:35:\"offline_name_visible_in_page_widget\";b:1;s:27:\"offline_name_require_option\";s:8:\"required\";s:30:\"offline_phone_visible_in_popup\";b:0;s:36:\"offline_phone_visible_in_page_widget\";b:0;s:28:\"offline_phone_require_option\";s:8:\"required\";s:32:\"offline_message_visible_in_popup\";b:1;s:38:\"offline_message_visible_in_page_widget\";b:1;s:30:\"offline_message_require_option\";s:8:\"required\";s:15:\"auto_start_chat\";b:0;s:12:\"mobile_popup\";b:0;s:17:\"dont_auto_process\";b:0;s:20:\"tos_visible_in_popup\";b:0;s:12:\"requires_dep\";b:0;s:17:\"requires_dep_lock\";b:0;s:17:\"show_messages_box\";b:1;s:26:\"tos_visible_in_page_widget\";b:0;s:19:\"tos_checked_offline\";b:0;s:18:\"tos_checked_online\";b:0;s:28:\"offline_tos_visible_in_popup\";b:0;s:34:\"offline_tos_visible_in_page_widget\";b:0;s:35:\"offline_file_visible_in_page_widget\";b:0;s:29:\"offline_file_visible_in_popup\";b:0;s:11:\"name_hidden\";b:0;s:15:\"name_hidden_bot\";b:0;s:24:\"custom_fields_encryption\";s:0:\"\";s:19:\"offline_name_hidden\";b:0;s:13:\"pre_chat_html\";s:0:\"\";s:21:\"pre_offline_chat_html\";s:0:\"\";s:12:\"email_hidden\";b:0;s:16:\"email_hidden_bot\";b:0;s:20:\"offline_email_hidden\";b:0;s:15:\"user_msg_height\";s:0:\"\";s:12:\"phone_hidden\";b:0;s:16:\"phone_hidden_bot\";b:0;s:20:\"offline_phone_hidden\";b:0;s:14:\"message_hidden\";b:0;s:18:\"message_hidden_bot\";b:0;s:18:\"message_auto_start\";b:0;s:28:\"message_auto_start_key_press\";b:0;s:22:\"offline_message_hidden\";b:0;s:21:\"show_operator_profile\";b:1;s:21:\"remove_operator_space\";b:0;s:18:\"hide_message_label\";b:0;s:17:\"custom_fields_url\";s:0:\"\";s:13:\"custom_fields\";s:0:\"\";s:21:\"name_hidden_prefilled\";b:0;s:22:\"email_hidden_prefilled\";b:0;s:24:\"message_hidden_prefilled\";b:0;s:22:\"phone_hidden_prefilled\";b:0;s:29:\"offline_name_hidden_prefilled\";b:0;s:32:\"offline_message_hidden_prefilled\";b:0;s:30:\"offline_phone_hidden_prefilled\";b:0;s:18:\"disable_start_chat\";b:0;s:18:\"offline_name_width\";i:0;s:19:\"offline_email_width\";i:0;s:19:\"offline_phone_width\";i:0;s:10:\"name_width\";i:0;s:11:\"email_width\";i:0;s:11:\"phone_width\";i:0;s:17:\"hide_start_button\";b:0;s:9:\"lazy_load\";b:0;s:28:\"offline_email_require_option\";s:8:\"required\";s:30:\"offline_email_hidden_prefilled\";b:0;s:36:\"offline_email_visible_in_page_widget\";b:1;s:30:\"offline_email_visible_in_popup\";b:1;}',	0,	'',	1),
 ('tracked_users_cleanup',	'160',	0,	'How many days keep records of online users.',	0),
 ('track_footprint',	'1',	0,	'Track users footprint. For this also online visitors tracking should be enabled',	0),
-('track_online_visitors',	'1',	0,	'Enable online site visitors tracking, 0 - no, 1 - yes',	0),
-('voting_days_limit',	'7',	0,	'How many days voting widget should not be expanded after last show',	0);
+('track_online_visitors',	'1',	0,	'Enable online site visitors tracking, 0 - no, 1 - yes',	0);
 
 DROP TABLE IF EXISTS `lh_chat_online_user`;
 CREATE TABLE `lh_chat_online_user` (
@@ -378,20 +374,6 @@ CREATE TABLE `lh_chat_online_user_footprint` (
   KEY `online_user_id` (`online_user_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-
-DROP TABLE IF EXISTS `lh_chatbox`;
-CREATE TABLE `lh_chatbox` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `identifier` varchar(50) NOT NULL,
-  `name` varchar(100) NOT NULL,
-  `chat_id` int(11) NOT NULL,
-  `active` int(11) NOT NULL,
-  PRIMARY KEY (`id`),
-  KEY `identifier` (`identifier`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
-INSERT INTO `lh_chatbox` (`id`, `identifier`, `name`, `chat_id`, `active`) VALUES
-(2,	'default',	'Chatbox',	1,	1);
 
 DROP TABLE IF EXISTS `lh_departament`;
 CREATE TABLE `lh_departament` (
@@ -481,21 +463,6 @@ CREATE TABLE `lh_departament` (
 INSERT INTO `lh_departament` (`id`, `name`, `email`, `identifier`, `priority`, `department_transfer_id`, `transfer_timeout`) VALUES
 (1,	'default',	'',	'',	0,	0,	0);
 
-DROP TABLE IF EXISTS `lh_faq`;
-CREATE TABLE `lh_faq` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `question` varchar(250) NOT NULL,
-  `answer` text NOT NULL,
-  `url` varchar(250) NOT NULL,
-  `active` int(11) NOT NULL,
-  `has_url` tinyint(1) NOT NULL,
-  PRIMARY KEY (`id`),
-  KEY `active` (`active`),
-  KEY `active_url_2` (`active`,`url`(191)),
-  KEY `has_url` (`has_url`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
-
 DROP TABLE IF EXISTS `lh_forgotpasswordhash`;
 CREATE TABLE `lh_forgotpasswordhash` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -561,57 +528,6 @@ CREATE TABLE `lh_msg` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 
-DROP TABLE IF EXISTS `lh_question`;
-CREATE TABLE `lh_question` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `question` varchar(250) NOT NULL,
-  `location` varchar(250) NOT NULL,
-  `active` int(11) NOT NULL,
-  `priority` int(11) NOT NULL,
-  `is_voting` int(11) NOT NULL,
-  `question_intro` text NOT NULL,
-  PRIMARY KEY (`id`),
-  KEY `priority` (`priority`),
-  KEY `active_priority` (`active`,`priority`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
-
-DROP TABLE IF EXISTS `lh_question_answer`;
-CREATE TABLE `lh_question_answer` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `ip` bigint(20) NOT NULL,
-  `question_id` int(11) NOT NULL,
-  `answer` text NOT NULL,
-  `ctime` int(11) NOT NULL,
-  PRIMARY KEY (`id`),
-  KEY `ip` (`ip`),
-  KEY `question_id` (`question_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
-
-DROP TABLE IF EXISTS `lh_question_option`;
-CREATE TABLE `lh_question_option` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `question_id` int(11) NOT NULL,
-  `option_name` varchar(250) NOT NULL,
-  `priority` tinyint(4) NOT NULL,
-  PRIMARY KEY (`id`),
-  KEY `question_id` (`question_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
-
-DROP TABLE IF EXISTS `lh_question_option_answer`;
-CREATE TABLE `lh_question_option_answer` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `question_id` int(11) NOT NULL,
-  `option_id` int(11) NOT NULL,
-  `ip` bigint(20) NOT NULL,
-  PRIMARY KEY (`id`),
-  KEY `question_id` (`question_id`),
-  KEY `ip` (`ip`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
-
 DROP TABLE IF EXISTS `lh_role`;
 CREATE TABLE `lh_role` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -637,6 +553,11 @@ CREATE TABLE `lh_rolefunction` (
 INSERT INTO `lh_rolefunction` (`role_id`, `module`, `function`) VALUES
 (1,	'*',	'*'),
 (2,	'lhuser',	'selfedit'),
+(2,	'lhuser',	'change_chat_nickname'),
+(2,	'lhuser',	'changephoto'),
+(2,	'lhuser',	'change_job_title'),
+(2,	'lhuser',	'change_core_attributes'),
+(2,	'lhuser',	'change_name_surname'),
 (2,	'lhuser',	'changeonlinestatus'),
 (2,	'lhuser',	'changeskypenick'),
 (2,	'lhuser',	'personalcannedmsg'),
@@ -647,14 +568,17 @@ INSERT INTO `lh_rolefunction` (`role_id`, `module`, `function`) VALUES
 (2,	'lhchat',	'allowtransferdirectly'),
 (2,	'lhchat',	'singlechatwindow'),
 (2,	'lhchat',	'allowopenremotechat'),
+(2,	'lhchat',	'writeremotechat'),
 (2,	'lhchat',	'allowopenclosedchats'),
 (2,	'lhchat',	'allowchattabs'),
 (2,	'lhchat',	'use_onlineusers'),
 (2,	'lhchat',	'allowtransfer'),
 (2,	'lhchat',	'administratecannedmsg'),
+(2,	'lhchat',	'explorecannedmsg'),
 (2,	'lhchat',	'allowblockusers'),
 (2,	'lhchat',	'chattabschrome'),
 (2,	'lhchat',	'take_screenshot'),
+(2,	'lhchat',	'editprevious'),
 (2,	'lhchat',	'allowredirect'),
 (2,	'lhchat',	'open_all'),
 (2,	'lhchat',	'sees_all_online_visitors'),
@@ -663,28 +587,30 @@ INSERT INTO `lh_rolefunction` (`role_id`, `module`, `function`) VALUES
 (2,	'lhchat',	'chat_see_email'),
 (2,	'lhchat',	'chat_see_unhidden_email'),
 (2,	'lhchat',	'see_sensitive_information'),
+(2,	'lhchat',	'whispermode'),
+(2,	'lhchat',	'prev_chats'),
 (2,	'lhpermission',	'see_permissions'),
 (2,	'lhtranslation',	'use'),
-(2,	'lhcobrowse',	'browse'),
 (2,	'lhfront',	'use'),
 (2,	'lhfile',	'use_operator'),
 (2,	'lhfile',	'file_delete_chat'),
 (2,	'lhsystem',	'use'),
 (2,	'lhsystem',	'generatejs'),
 (2,	'lhsystem',	'changelanguage'),
-(2,	'lhbrowseoffer',	'manage_bo'),
 (2,	'lhstatistic',	'use'),
 (2,	'lhspeech',	'changedefaultlanguage'),
 (2,	'lhspeech',	'use'),
 (2,	'lhspeech',	'change_chat_recognition'),
-(2,	'lhquestionary',	'manage_questionary'),
-(2,	'lhfaq',	'manage_faq'),
-(2,	'lhchatbox',	'manage_chatbox'),
 (2,	'lhcannedmsg',	'use'),
+(2,	'lhcannedmsg',	'see_global'),
 (2,	'lhtheme',	'personaltheme'),
-(2,	'lhspeech',	'change_chat_recognition'),
+(2,	'lhtheme',	'use_operator'),
 (2,	'lhuser',	'userlistonline'),
+(2,	'lhuser',	'see_all_group_users'),
 (2,	'lhgroupchat',	'use'),
+(2,	'lhvoicevideo',	'use'),
+(2,	'lhjitsi',	'use'),
+(2,	'lhgenericbot',	'use_operator'),
 (2,	'lhxml',	'*');
 
 DROP TABLE IF EXISTS `lh_transfer`;
@@ -833,13 +759,6 @@ CREATE TABLE `lh_chat_file` (
 INSERT INTO `lh_chat_config` (`identifier`, `value`, `type`, `explain`, `hidden`) VALUES
     ('file_configuration',	'a:22:{i:0;b:0;s:5:\"ft_op\";s:59:\"gif|jpe?g|png|zip|svg|rar|xls|doc|docx|xlsx|pdf|ogg|m4a|wav\";s:5:\"ft_us\";s:30:\"gif|jpe?g|png|svg|doc|docx|pdf\";s:6:\"fs_max\";i:2048;s:18:\"active_user_upload\";b:0;s:16:\"active_op_upload\";b:1;s:19:\"active_admin_upload\";b:1;s:12:\"mtype_delete\";a:0:{}s:13:\"mtype_cdelete\";a:0:{}s:11:\"mdays_older\";N;s:19:\"mdays_older_visitor\";N;s:18:\"chat_file_policy_v\";i:1;s:18:\"chat_file_policy_o\";i:0;s:16:\"mail_file_policy\";i:0;s:15:\"one_file_upload\";b:0;s:11:\"remove_meta\";b:0;s:14:\"clamav_enabled\";b:0;s:14:\"sound_messages\";b:0;s:17:\"sound_messages_op\";b:0;s:12:\"sound_length\";i:30;s:10:\"clamd_sock\";s:26:\"/var/run/clamav/clamd.sock\";s:14:\"clamd_sock_len\";i:20000;}',	0,	'Files configuration item',	1);
 
-ALTER TABLE `lh_faq`
-ADD `is_wildcard` tinyint(1) NOT NULL,
-COMMENT='';
-
-ALTER TABLE `lh_faq`
-ADD INDEX `is_wildcard` (`is_wildcard`);
-
 INSERT INTO `lh_chat_config` (`identifier`, `value`, `type`, `explain`, `hidden`) VALUES ('ignorable_ip',	'',	0,	'Which ip should be ignored in online users list, separate by comma',0);
 
 
@@ -886,29 +805,17 @@ INSERT INTO `lh_chat_config` (`identifier`, `value`, `type`, `explain`, `hidden`
 INSERT INTO `lh_chat_config` (`identifier`, `value`, `type`, `explain`, `hidden`) VALUES ('max_message_length','500',0,'Maximum message length in characters', '0');
 
 ALTER TABLE `lh_chat_file`
-ADD INDEX `user_id` (`user_id`);ALTER TABLE `lh_question` ADD `revote` INT( 11 ) NOT NULL DEFAULT '0';
-ALTER TABLE `lh_question_option_answer` ADD `ctime` int NOT NULL;
+ADD INDEX `user_id` (`user_id`);
 
 ALTER TABLE `lh_abstract_email_template`
 ADD `bcc_recipients` varchar(200) COLLATE 'utf8mb4_unicode_ci' NOT NULL,
 COMMENT='';
-
-ALTER TABLE `lh_faq`
-ADD `email` varchar(50) NOT NULL,
-ADD `identifier` varchar(10) NOT NULL AFTER `email`,
-COMMENT='';
-
-ALTER TABLE `lh_faq`
-ADD INDEX `identifier` (`identifier`);
 
 INSERT INTO `lh_chat_config` (`identifier`, `value`, `type`, `explain`, `hidden`) VALUES ('need_help_tip','0',0,'Show need help tooltip?', '0');
 
 
 INSERT INTO `lh_chat_config` (`identifier`, `value`, `type`, `explain`, `hidden`) VALUES ('need_help_tip_timeout','24',0,'Need help tooltip timeout, after how many hours show again tooltip?', '0');
 INSERT INTO `lh_chat_config` (`identifier`, `value`, `type`, `explain`, `hidden`) VALUES ('use_secure_cookie','0',0,'Use secure cookie, check this if you want to force SSL all the time', '0');
-INSERT INTO `lh_chat_config` (`identifier`, `value`, `type`, `explain`, `hidden`) VALUES ('faq_email_required','0',0,'Is visitor e-mail required for FAQ', '0');
-INSERT INTO `lh_abstract_email_template` (`id`, `name`, `from_name`, `from_name_ac`, `from_email`, `from_email_ac`, `content`, `subject`, `subject_ac`, `reply_to`, `reply_to_ac`, `recipient`, `bcc_recipients`) VALUES
-(6,	'New FAQ question',	'Live support',	0,	'',	0,	'Hello,\r\n\r\nNew FAQ question\r\nEmail: {email}\r\n\r\nQuestion:\r\n{question}\r\n\r\nURL to answer a question:\r\n{url_request}\r\n\r\nSincerely,\r\nLive Support Team',	'New FAQ question',	0,	'',	0,	'',	'');
 
 INSERT INTO `lh_chat_config` (`identifier`, `value`, `type`, `explain`, `hidden`) VALUES ('disable_print','0',0,'Disable chat print', '0');
 INSERT INTO `lh_chat_config` (`identifier`, `value`, `type`, `explain`, `hidden`) VALUES ('disable_send','0',0,'Disable chat transcript send', '0');
@@ -916,31 +823,6 @@ INSERT INTO `lh_chat_config` (`identifier`, `value`, `type`, `explain`, `hidden`
 INSERT INTO `lh_chat_config` (`identifier`, `value`, `type`, `explain`, `hidden`) VALUES ('hide_disabled_department','1',0,'Hide disabled department widget', '0');
 
 INSERT INTO `lh_chat_config` (`identifier`, `value`, `type`, `explain`, `hidden`) VALUES ('ignore_user_status','0',0,'Ignore users online statuses and use departments online hours', '0');
-
-CREATE TABLE `lh_abstract_browse_offer_invitation` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `siteaccess` varchar(10) NOT NULL,
-  `time_on_site` int(11) NOT NULL,
-  `content` longtext NOT NULL,
-  `lhc_iframe_content` tinyint(4) NOT NULL,
-  `custom_iframe_url` varchar(250) NOT NULL,
-  `name` varchar(250) NOT NULL,
-  `identifier` varchar(50) NOT NULL,
-  `executed_times` int(11) NOT NULL,
-  `url` varchar(250) NOT NULL,
-  `active` int(11) NOT NULL,
-  `has_url` int(11) NOT NULL,
-  `is_wildcard` int(11) NOT NULL,
-  `referrer` varchar(250) NOT NULL,
-  `priority` varchar(250) NOT NULL,
-  `hash` varchar(40) NOT NULL,
-  `width` int(11) NOT NULL,
-  `height` int(11) NOT NULL,
-  `unit` varchar(10) NOT NULL,
-  PRIMARY KEY (`id`),
-  KEY `active` (`active`),
-  KEY `identifier` (`identifier`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 INSERT INTO `lh_abstract_email_template` (`id`, `name`, `from_name`, `from_name_ac`, `from_email`, `from_email_ac`, `content`, `subject`, `subject_ac`, `reply_to`, `reply_to_ac`, `recipient`, `bcc_recipients`) VALUES
 (7,	'New unread message',	'Live support',	0,	'',	0,	'Hello,\r\n\r\nUser request data:\r\nName: {name}\r\nEmail: {email}\r\nPhone: {phone}\r\nDepartment: {department}\r\nCountry: {country}\r\nCity: {city}\r\nIP: {ip}\r\n\r\nMessage:\r\n{message}\r\n\r\nURL of page from which user has send request:\r\n{url_request}\r\n\r\nClick to accept chat automatically\r\n{url_accept}\r\n\r\nSincerely,\r\nLive Support Team',	'New unread message',	0,	'',	0,	'',	'');
@@ -983,11 +865,6 @@ INSERT INTO `lh_chat_config` (`identifier`, `value`, `type`, `explain`, `hidden`
 
 INSERT INTO `lh_abstract_email_template` (`id`, `name`, `from_name`, `from_name_ac`, `from_email`, `from_email_ac`, `content`, `subject`, `subject_ac`, `reply_to`, `reply_to_ac`, `recipient`, `bcc_recipients`) VALUES (8,'Filled form','Live support',0,'',0,'Hello,\r\n\r\nUser has filled a form\r\nForm name - {form_name}\r\nUser IP - {ip}\r\nDownload filled data - {url_download}\r\n\r\nSincerely,\r\nLive Support Team','Filled form - {form_name}',	0,	'',	0,	'',	'');
 
-INSERT INTO `lh_chat_config` (`identifier`, `value`, `type`, `explain`, `hidden`) VALUES ('disable_html5_storage','1',0,'Disable HMTL5 storage, check it if your site is switching between http and https', '0');
-INSERT INTO `lh_chat_config` (`identifier`, `value`, `type`, `explain`, `hidden`) VALUES ('automatically_reopen_chat','0',0,'Automatically reopen chat on widget open', '0');
-ALTER TABLE `lh_abstract_browse_offer_invitation`
-ADD `callback_content` longtext COLLATE 'utf8mb4_unicode_ci' NOT NULL,
-COMMENT='';
 INSERT INTO `lh_abstract_email_template` (`id`, `name`, `from_name`, `from_name_ac`, `from_email`, `from_email_ac`, `content`, `subject`, `subject_ac`, `reply_to`, `reply_to_ac`, `recipient`, `bcc_recipients`) VALUES
 (9,	'Chat was accepted',	'Live support',	0,	'',	0,	'Hello,\r\n\r\nOperator {user_name} has accepted a chat [{chat_id}]\r\n\r\nUser request data:\r\nName: {name}\r\nEmail: {email}\r\nPhone: {phone}\r\nDepartment: {department}\r\nCountry: {country}\r\nCity: {city}\r\nIP: {ip}\r\n\r\nMessage:\r\n{message}\r\n\r\nURL of page from which user has send request:\r\n{url_request}\r\n\r\nClick to accept chat automatically\r\n{url_accept}\r\n\r\nSincerely,\r\nLive Support Team',	'Chat was accepted [{chat_id}]',	0,	'',	0,	'',	'');
 
@@ -1077,17 +954,12 @@ INSERT INTO `lh_users_setting_option` (`identifier`, `class`, `attribute`) VALUE
 INSERT INTO `lh_users_setting_option` (`identifier`, `class`, `attribute`) VALUES ('new_user_sound', '', '');
 
 INSERT INTO `lh_chat_config` (`identifier`, `value`, `type`, `explain`, `hidden`) VALUES ('allow_reopen_closed','0', 0, 'Allow user to reopen closed chats?', '0');
-INSERT INTO `lh_chat_config` (`identifier`, `value`, `type`, `explain`, `hidden`) VALUES ('reopen_as_new','1', 0, 'Reopen closed chat as new? Otherwise it will be reopened as active.', '0');
 INSERT INTO `lh_chat_config` (`identifier`, `value`, `type`, `explain`, `hidden`) VALUES ('default_theme_id','0', 0, 'Default theme ID.', '1');
-INSERT INTO `lh_chat_config` (`identifier`, `value`, `type`, `explain`, `hidden`) VALUES ('update_ip','127.0.0.1',0,'Which ip should be allowed to update DB by executing http request, separate by comma?',0);
-INSERT INTO `lh_chat_config` (`identifier`, `value`, `type`, `explain`, `hidden`) VALUES ('track_if_offline','0',0,'Track online visitors even if there is no online operators',0);
 INSERT INTO `lh_chat_config` (`identifier`, `value`, `type`, `explain`, `hidden`) VALUES ('min_phone_length','8',0,'Minimum phone number length',0);
 INSERT INTO `lh_chat_config` (`identifier`, `value`, `type`, `explain`, `hidden`) VALUES
 ('geoadjustment_data',	'a:8:{i:0;b:0;s:18:\"use_geo_adjustment\";b:0;s:13:\"available_for\";s:0:\"\";s:15:\"other_countries\";s:6:\"custom\";s:8:\"hide_for\";s:0:\"\";s:12:\"other_status\";s:7:\"offline\";s:11:\"rest_status\";s:6:\"hidden\";s:12:\"apply_widget\";i:0;}',	0,	'Geo adjustment settings',	1);
 INSERT INTO `lh_chat_config` (`identifier`, `value`, `type`, `explain`, `hidden`) VALUES ('mheight','',0,'Messages box height',0);
 INSERT INTO `lh_chat_config` (`identifier`, `value`, `type`, `explain`, `hidden`) VALUES ('checkstatus_timeout','0',0,'Interval between chat status checks in seconds, 0 disabled.',0);
-
-INSERT INTO `lh_chat_config` (`identifier`, `value`, `type`, `explain`, `hidden`) VALUES ('suggest_leave_msg','1',0,'Suggest user to leave a message then user chooses offline department',0);
 
 INSERT INTO `lh_users_setting_option` (`identifier`, `class`, `attribute`) VALUES ('oupdate_timeout', '', '');
 INSERT INTO `lh_users_setting_option` (`identifier`, `class`, `attribute`) VALUES ('ouser_timeout', '', '');
@@ -1099,29 +971,6 @@ INSERT INTO `lh_users_setting_option` (`identifier`, `class`, `attribute`) VALUE
 INSERT INTO `lh_chat_config` (`identifier`, `value`, `type`, `explain`, `hidden`) VALUES ('show_language_switcher','0',0,'Show users option to switch language at widget',0);
 INSERT INTO `lh_chat_config` (`identifier`, `value`, `type`, `explain`, `hidden`) VALUES ('show_languages','eng,lit,hrv,esp,por,nld,ara,ger,pol,rus,ita,fre,chn,cse,nor,tur,vnm,idn,sve,per,ell,dnk,rou,bgr,tha,geo,fin,alb',0,'Between what languages user should be able to switch',0);
 INSERT INTO `lh_chat_config` (`identifier`, `value`, `type`, `explain`, `hidden`) VALUES ('track_is_online','0',0,'Track is user still on site, chat status checks also has to be enabled',0);
-
-INSERT INTO `lh_chat_config` (`identifier`, `value`, `type`, `explain`, `hidden`) VALUES ('sharing_auto_allow','0',0,'Do not ask permission for users to see their screen',0);
-INSERT INTO `lh_chat_config` (`identifier`, `value`, `type`, `explain`, `hidden`) VALUES ('sharing_nodejs_enabled','0',0,'NodeJs support enabled',0);
-INSERT INTO `lh_chat_config` (`identifier`, `value`, `type`, `explain`, `hidden`) VALUES ('sharing_nodejs_secure','0',0,'Connect to NodeJs in https mode',0);
-INSERT INTO `lh_chat_config` (`identifier`, `value`, `type`, `explain`, `hidden`) VALUES ('sharing_nodejs_socket_host','',0,'Host where NodeJs is running',0);
-INSERT INTO `lh_chat_config` (`identifier`, `value`, `type`, `explain`, `hidden`) VALUES ('sharing_nodejs_sllocation','https://cdn.socket.io/socket.io-1.1.0.js',0,'Location of SocketIO JS library',0);
-INSERT INTO `lh_chat_config` (`identifier`, `value`, `type`, `explain`, `hidden`) VALUES ('disable_js_execution','1',0,'Disable JS execution in Co-Browsing operator window',0);
-
-CREATE TABLE `lh_cobrowse` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `chat_id` int(11) NOT NULL,
-  `mtime` int(11) NOT NULL,
-  `url` varchar(250) NOT NULL,
-  `initialize` longtext NOT NULL,
-  `modifications` longtext NOT NULL,
-  `finished` tinyint(1) NOT NULL,
-  `w` int(11) NOT NULL,
-  `wh` int(11) NOT NULL,
-  `x` int(11) NOT NULL,
-  `y` int(11) NOT NULL,
-  PRIMARY KEY (`id`),
-  KEY `chat_id` (`chat_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 INSERT INTO `lh_chat_config` (`identifier`, `value`, `type`, `explain`, `hidden`) VALUES ('speech_data','a:3:{i:0;b:0;s:8:\"language\";i:7;s:7:\"dialect\";s:5:\"en-US\";}',	1,	'',	1);
 
@@ -1405,15 +1254,6 @@ ADD INDEX `disabled` (`disabled`);
 INSERT INTO `lh_abstract_email_template` (`id`, `name`, `from_name`, `from_name_ac`, `from_email`, `from_email_ac`, `content`, `subject`, `subject_ac`, `reply_to`, `reply_to_ac`, `recipient`, `bcc_recipients`, `user_mail_as_sender`) VALUES
 (10,	'Permission request',	'Live Helper Chat',	0,	'',	0,	'Hello,\r\n\r\nOperator {user} has requested these permissions\n\r\n{permissions}\r\n\r\nSincerely,\r\nLive Support Team',	'Permission request from {user}',	0,	'',	0,	'',	'',	0);
 
-INSERT INTO `lh_chat_config` (`identifier`, `value`, `type`, `explain`, `hidden`) VALUES ('sharing_nodejs_path','',0,'socket.io path, optional',0);
-
-ALTER TABLE `lh_cobrowse`
-ADD `online_user_id` int(11) NOT NULL AFTER `chat_id`,
-COMMENT='';
-
-ALTER TABLE `lh_cobrowse`
-ADD INDEX `online_user_id` (`online_user_id`);
-
 ALTER TABLE `lh_chat_online_user`
 CHANGE `operation` `operation` text COLLATE 'utf8mb4_unicode_ci' NOT NULL AFTER `reopen_chat`,
 COMMENT='';
@@ -1566,7 +1406,6 @@ ALTER TABLE `lh_chat_online_user` ADD `user_active` int(11) NOT NULL, COMMENT=''
 
 INSERT INTO `lh_users_setting_option` (`identifier`, `class`, `attribute`) VALUES ('dwo',	'',	'');
 INSERT INTO `lh_chat_config` (`identifier`,`value`,`type`,`explain`,`hidden`) VALUES ('hide_button_dropdown','0','0','Hide close button in dropdown','0');
-INSERT INTO `lh_chat_config` (`identifier`,`value`,`type`,`explain`,`hidden`) VALUES ('on_close_exit_chat','0','0','On chat close exit chat','0');
 
 CREATE TABLE `lh_abstract_product` (`id` int(11) NOT NULL AUTO_INCREMENT, `name` varchar(250) NOT NULL, `disabled` int(11) NOT NULL, `priority` int(11) NOT NULL, `departament_id` int(11) NOT NULL, KEY `departament_id` (`departament_id`), PRIMARY KEY (`id`))  ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 INSERT INTO `lh_chat_config` (`identifier`,`value`,`type`,`explain`,`hidden`) VALUES ('product_enabled_module','0','0','Product module is enabled','1');
@@ -1596,8 +1435,6 @@ CREATE TABLE `lh_admin_theme` (
 )  ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 INSERT INTO `lh_chat_config` (`identifier`, `value`, `type`, `explain`, `hidden`) VALUES ('default_admin_theme_id',	'0',	0,	'Default admin theme',	1);
-
-INSERT INTO `lh_chat_config` (`identifier`, `value`, `type`, `explain`, `hidden`) VALUES ('disable_iframe_sharing',	'1',	0,	'Disable iframes in sharing mode',	0);
 
 INSERT INTO `lh_chat_config` (`identifier`, `value`, `type`, `explain`, `hidden`) VALUES ('inform_unread_message',	'0',	0,	'Inform visitor about unread messages from operator, value in minutes. 0 - disabled',	0);
 
@@ -1658,7 +1495,6 @@ CREATE TABLE `lh_users_session` (
   `updated_on` int(11) NOT NULL,
   `expires_on` int(11) NOT NULL,
   `notifications_status` int(11) NOT NULL DEFAULT '1',
-  `is_background` int(11) NOT NULL,
   PRIMARY KEY (`id`),
   KEY `device_token_device_type_v2` (`device_token`(191),`device_type`),
   KEY `token` (`token`)
@@ -1737,7 +1573,7 @@ CREATE TABLE `lh_abstract_subject_chat` ( `id` bigint(20) NOT NULL AUTO_INCREMEN
 INSERT INTO `lh_chat_config` (`identifier`,`value`,`type`,`explain`,`hidden`) VALUES ('cduration_timeout_user','4','0','How long operator can wait for message from visitor before time between messages are ignored. Values in minutes.','0');
 INSERT INTO `lh_chat_config` (`identifier`,`value`,`type`,`explain`,`hidden`) VALUES ('cduration_timeout_operator','10','0','How long visitor can wait for message from operator before time between messages are ignored. Values in minutes.','0');
 ALTER TABLE `lh_chat_file` ADD `persistent` int(11) NOT NULL, COMMENT='';
-CREATE TABLE `lh_group_object` ( `id` bigint(20) NOT NULL AUTO_INCREMENT, `object_id` bigint(20) NOT NULL, `group_id` bigint(20) NOT NULL, `type` bigint(20) NOT NULL, PRIMARY KEY (`id`), KEY `object_id_type` (`object_id`,`type`))  ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE `lh_group_object` ( `id` bigint(20) NOT NULL AUTO_INCREMENT, `object_id` bigint(20) NOT NULL, `group_id` bigint(20) NOT NULL, `type` bigint(20) NOT NULL, PRIMARY KEY (`id`), KEY `object_id_type` (`object_id`,`type`), KEY `group_id` (`group_id`))  ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 ALTER TABLE `lh_group` ADD `required` tinyint(1) NOT NULL DEFAULT '0', COMMENT='';
 
@@ -1747,15 +1583,16 @@ INSERT INTO `lh_chat_config` (`identifier`,`value`,`type`,`explain`,`hidden`) VA
 
 CREATE TABLE `lh_departament_availability` ( `id` bigint(20) NOT NULL AUTO_INCREMENT, `dep_id` int(11) NOT NULL, `hour` int(11) NOT NULL, `hourminute` int(4) NOT NULL, `minute` int(11) NOT NULL, `time` int(11) NOT NULL, `ymdhi` bigint(20) NOT NULL, `ymd` int(11) NOT NULL, `status` int(11) NOT NULL, PRIMARY KEY (`id`), KEY `ymdhi` (`ymdhi`), KEY `dep_id` (`dep_id`),  KEY `hourminute` (`hourminute`), KEY `time` (`time`))  ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE `lh_generic_bot_bot` ( `id` bigint(20) NOT NULL AUTO_INCREMENT, `name` varchar(100) NOT NULL,`attr_str_1` varchar(100) NOT NULL, `short_name` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL, `attr_str_2` varchar(100) NOT NULL,`attr_str_3` varchar(100) NOT NULL, PRIMARY KEY (`id`))  ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE `lh_generic_bot_bot` ( `id` bigint(20) NOT NULL AUTO_INCREMENT, `name` varchar(100) NOT NULL,`attr_str_1` varchar(100) NOT NULL, `short_name` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '', `attr_str_2` varchar(100) NOT NULL,`attr_str_3` varchar(100) NOT NULL, PRIMARY KEY (`id`))  ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 CREATE TABLE `lh_generic_bot_group` ( `id` bigint(20) NOT NULL AUTO_INCREMENT, `name` varchar(100) NOT NULL, `is_collapsed` int(11) NOT NULL DEFAULT '0', `pos` int(11) NOT NULL DEFAULT '0', `bot_id` bigint(20) NOT NULL, PRIMARY KEY (`id`), KEY `bot_id` (`bot_id`))  ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-CREATE TABLE `lh_generic_bot_trigger` ( `id` bigint(20) NOT NULL AUTO_INCREMENT, `name` varchar(100) NOT NULL, `default_always` int(11), `actions` longtext NOT NULL, `group_id` bigint(20) NOT NULL, `bot_id` int(11) NOT NULL, `default` int(11) NOT NULL, PRIMARY KEY (`id`), KEY `bot_id` (`bot_id`) ,KEY `group_id` (`group_id`), KEY `default_always` (`default_always`))  ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE `lh_generic_bot_trigger` ( `id` bigint(20) NOT NULL AUTO_INCREMENT, `name` varchar(100) NOT NULL, `default_always` int(11) NOT NULL, `actions` longtext NOT NULL, `group_id` bigint(20) NOT NULL, `bot_id` int(11) NOT NULL, `default` int(11) NOT NULL, PRIMARY KEY (`id`), KEY `bot_id` (`bot_id`) ,KEY `group_id` (`group_id`), KEY `default_always` (`default_always`))  ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 CREATE TABLE `lh_generic_bot_trigger_event` ( `id` bigint(20) NOT NULL AUTO_INCREMENT, `pattern` varchar(250) NOT NULL,`pattern_exc` varchar(250) NOT NULL, `trigger_id` bigint(20) NOT NULL, `bot_id` int(11) NOT NULL, `type` int(11) NOT NULL,`configuration` text NOT NULL, PRIMARY KEY (`id`), KEY `pattern_v2` (`pattern`(191)), KEY `type` (`type`), KEY `trigger_id` (`trigger_id`))  ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 CREATE TABLE `lh_generic_bot_payload` ( `id` bigint(20) NOT NULL AUTO_INCREMENT, `name` varchar(100) NOT NULL, `payload` varchar(100) NOT NULL, `bot_id` int(11) NOT NULL, `trigger_id` int(11) NOT NULL, PRIMARY KEY (`id`), KEY `bot_id` (`bot_id`), KEY `trigger_id` (`trigger_id`))  ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 CREATE TABLE `lh_generic_bot_chat_workflow` ( `id` bigint(20) NOT NULL AUTO_INCREMENT, `chat_id` bigint(20) NOT NULL,`trigger_id` bigint(20) NOT NULL, `identifier` varchar(100) NOT NULL, `status` int(11) NOT NULL, `collected_data` text, PRIMARY KEY (`id`), KEY `chat_id` (`chat_id`))  ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `lh_generic_bot_chat_event` ( `id` bigint(20) NOT NULL AUTO_INCREMENT, `chat_id` bigint(20) NOT NULL, `content` longtext NOT NULL, `ctime` int(11) NOT NULL, PRIMARY KEY (`id`), KEY `chat_id` (`chat_id`))  ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 ALTER TABLE `lh_generic_bot_trigger` ADD `default_unknown` int(11) NOT NULL, COMMENT='';
+ALTER TABLE `lh_generic_bot_trigger` ADD INDEX `default_unknown` (`default_unknown`);
 
 ALTER TABLE `lh_generic_bot_chat_workflow` ADD `time` int(11) NOT NULL, COMMENT='';
 ALTER TABLE `lh_generic_bot_bot` ADD `nick` varchar(100) NOT NULL, COMMENT='';
@@ -1859,8 +1696,6 @@ CREATE TABLE `lh_audits` (`id` bigint(20) NOT NULL AUTO_INCREMENT PRIMARY KEY, `
 ALTER TABLE `lh_admin_theme` ADD `user_id` int(11) NOT NULL, COMMENT='';
 ALTER TABLE `lh_admin_theme` ADD INDEX `user_id` (`user_id`);
 
-INSERT INTO `lh_chat_config` (`identifier`,`value`,`type`,`explain`,`hidden`) VALUES ('no_wildcard_cookie','0','0','Cookie should be valid only for domain where Javascript is embedded (excludes subdomains)','0');
-
 ALTER TABLE `lh_abstract_chat_column` ADD `chat_enabled` tinyint(1) NOT NULL, COMMENT='';
 ALTER TABLE `lh_abstract_chat_column` ADD `online_enabled` tinyint(1) NOT NULL, COMMENT='';
 ALTER TABLE `lh_abstract_chat_column` ADD INDEX `online_enabled` (`online_enabled`);
@@ -1887,7 +1722,6 @@ CREATE TABLE `lh_chat_online_user_footprint_update` (
 ALTER TABLE `lh_generic_bot_trigger_event` ADD `on_start_type` tinyint(1) NOT NULL, COMMENT='';
 ALTER TABLE `lh_generic_bot_trigger_event` ADD `priority` int(11) NOT NULL, COMMENT='';
 ALTER TABLE `lh_generic_bot_trigger_event` ADD INDEX `on_start_type` (`on_start_type`);
-INSERT INTO `lh_chat_config` (`identifier`,`value`,`type`,`explain`,`hidden`) VALUES ('preload_iframes','0','0','Preload widget. It will avoid loading delay after clicking widget','0');
 
 CREATE TABLE `lh_generic_bot_repeat_restrict` (
   `id` bigint(20) NOT NULL AUTO_INCREMENT,
@@ -2060,7 +1894,7 @@ ALTER TABLE `lh_generic_bot_bot` ADD `avatar` varchar(150) NOT NULL, COMMENT='';
 ALTER TABLE `lh_canned_msg` ADD `unique_id` varchar(20) NOT NULL, COMMENT='';
 ALTER TABLE `lh_canned_msg` ADD INDEX `unique_id` (`unique_id`);
 
-CREATE TABLE `lh_incoming_webhook` ( `id` int(11) NOT NULL AUTO_INCREMENT, `name` varchar(50) NOT NULL, `dep_id` int(11) NOT NULL,`identifier` varchar(50) NOT NULL, `disabled` tinyint(1) NOT NULL, `configuration` longtext NOT NULL, PRIMARY KEY (`id`), KEY `identifier` (`identifier`)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE `lh_incoming_webhook` ( `id` int(11) NOT NULL AUTO_INCREMENT, `name` varchar(50) NOT NULL, `dep_id` int(11) NOT NULL,`identifier` varchar(50) NOT NULL, `disabled` tinyint(1) NOT NULL, `configuration` longtext NOT NULL, PRIMARY KEY (`id`), KEY `identifier` (`identifier`,`disabled`)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 CREATE TABLE `lh_chat_incoming` ( `id` bigint(20) NOT NULL AUTO_INCREMENT, `chat_id` bigint(20) NOT NULL, `utime` bigint(20) NOT NULL, `incoming_id` int(11) NOT NULL, `payload` longtext NOT NULL, `chat_external_id` varchar(100) NOT NULL, PRIMARY KEY (`id`), KEY `chat_id` (`chat_id`),  KEY `incoming_ext_id` (`incoming_id`,`chat_external_id`)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 ALTER TABLE `lh_incoming_webhook`    ADD `scope` varchar(50) COLLATE 'utf8mb4_unicode_ci' NOT NULL,    COMMENT='';
@@ -2184,7 +2018,6 @@ ALTER TABLE `lh_generic_bot_trigger` ADD INDEX `in_progress` (`in_progress`);
 ALTER TABLE `lh_notification_subscriber` ADD INDEX `subscriber_hash` (`subscriber_hash`);
 ALTER TABLE `lh_chat` ADD INDEX `nick` (`nick`);
 ALTER TABLE `lh_chat` ADD INDEX `email` (`email`);
-ALTER TABLE `lh_canned_msg_use` ADD INDEX IF NOT EXISTS `chat_id` (`chat_id`);
 
 CREATE TABLE `lh_abstract_proactive_chat_invitation_dep` (
  `id` bigint(20) NOT NULL AUTO_INCREMENT,
@@ -2487,6 +2320,7 @@ CREATE TABLE `lh_mail_continuous_event` (
 ALTER TABLE `lh_abstract_subject` ADD `color` varchar(100) NOT NULL, COMMENT='';
 ALTER TABLE `lh_abstract_subject` ADD `pinned` tinyint(1) NOT NULL DEFAULT '0', COMMENT='';
 ALTER TABLE `lh_abstract_subject` ADD `widgets` int(11) NOT NULL DEFAULT '0', COMMENT='';
+ALTER TABLE `lh_abstract_subject` ADD INDEX `widgets` (`widgets`);
 ALTER TABLE `lh_webhook` ADD `name` varchar(50) NOT NULL, COMMENT='';
 
 INSERT INTO `lh_chat_config` (`identifier`,`value`,`type`,`explain`,`hidden`) VALUES ('enable_status_cache','0','0','Enable status check cache using Redis. PHPResque extension is required.','0');
@@ -2594,7 +2428,7 @@ CREATE TABLE `lh_departament_group_user_disabled` (
                                                       KEY `user_id` (`user_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-INSERT INTO `lh_chat_config` (`identifier`, `value`, `type`, `explain`, `hidden`) VALUES ('version_updates',	'351',	0,	'',	1);
+INSERT INTO `lh_chat_config` (`identifier`, `value`, `type`, `explain`, `hidden`) VALUES ('version_updates',	'367',	0,	'',	1);
 INSERT INTO `lh_chat_config` (`identifier`,`value`,`type`,`explain`,`hidden`) VALUES ('guardrails_enabled','0','0','Enable guardrails for operators and visitors','1');
 
 ALTER TABLE `lh_users` ADD INDEX `username` (`username`);
@@ -2729,9 +2563,6 @@ ALTER TABLE `lh_abstract_auto_responder` ADD `muser_id` int(11) NOT NULL DEFAULT
 ALTER TABLE `lh_abstract_widget_theme` ADD `created_at` int(11) NOT NULL DEFAULT '0', COMMENT='';
 ALTER TABLE `lh_abstract_widget_theme` ADD `updated_at` int(11) NOT NULL DEFAULT '0', COMMENT='';
 ALTER TABLE `lh_abstract_widget_theme` ADD `muser_id` int(11) NOT NULL DEFAULT '0', COMMENT='';
-ALTER TABLE `lh_abstract_browse_offer_invitation` ADD `created_at` int(11) NOT NULL DEFAULT '0', COMMENT='';
-ALTER TABLE `lh_abstract_browse_offer_invitation` ADD `updated_at` int(11) NOT NULL DEFAULT '0', COMMENT='';
-ALTER TABLE `lh_abstract_browse_offer_invitation` ADD `muser_id` int(11) NOT NULL DEFAULT '0', COMMENT='';
 ALTER TABLE `lh_abstract_subject` ADD `created_at` int(11) NOT NULL DEFAULT '0', COMMENT='';
 ALTER TABLE `lh_abstract_subject` ADD `updated_at` int(11) NOT NULL DEFAULT '0', COMMENT='';
 ALTER TABLE `lh_abstract_subject` ADD `muser_id` int(11) NOT NULL DEFAULT '0', COMMENT='';
@@ -2797,3 +2628,5 @@ CREATE TABLE IF NOT EXISTS `lh_users_passkey` (
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 INSERT IGNORE INTO `lh_chat_config` (`identifier`,`value`,`type`,`explain`,`hidden`) VALUES ('passkey_options','','0','','1');
+
+ALTER TABLE `lhc_mailconv_conversation` ADD `follow_up_chat_id` bigint(20) unsigned NOT NULL DEFAULT 0;
