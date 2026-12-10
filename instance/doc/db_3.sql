@@ -2630,3 +2630,7 @@ CREATE TABLE IF NOT EXISTS `lh_users_passkey` (
 INSERT IGNORE INTO `lh_chat_config` (`identifier`,`value`,`type`,`explain`,`hidden`) VALUES ('passkey_options','','0','','1');
 
 ALTER TABLE `lhc_mailconv_conversation` ADD `follow_up_chat_id` bigint(20) unsigned NOT NULL DEFAULT 0;
+
+ALTER TABLE `lh_abstract_chat_variable` ADD `require_auth_enc` tinyint(1) unsigned NOT NULL DEFAULT '0', COMMENT='';
+ALTER TABLE `lh_abstract_chat_variable` ADD `require_varexp` tinyint(1) unsigned NOT NULL DEFAULT '0', COMMENT='';
+ALTER TABLE `lh_abstract_chat_variable` ADD `require_key_binding` tinyint(1) unsigned NOT NULL DEFAULT '0', COMMENT='';
