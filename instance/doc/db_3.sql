@@ -2634,3 +2634,8 @@ ALTER TABLE `lhc_mailconv_conversation` ADD `follow_up_chat_id` bigint(20) unsig
 ALTER TABLE `lh_abstract_chat_variable` ADD `require_auth_enc` tinyint(1) unsigned NOT NULL DEFAULT '0', COMMENT='';
 ALTER TABLE `lh_abstract_chat_variable` ADD `require_varexp` tinyint(1) unsigned NOT NULL DEFAULT '0', COMMENT='';
 ALTER TABLE `lh_abstract_chat_variable` ADD `require_key_binding` tinyint(1) unsigned NOT NULL DEFAULT '0', COMMENT='';
+
+ALTER TABLE `lh_abstract_form` ADD `alias` varchar(50) NOT NULL DEFAULT '', COMMENT='';
+ALTER TABLE `lh_abstract_form` ADD INDEX `alias` (`alias`);
+ALTER TABLE `lh_abstract_survey` ADD `alias` varchar(50) NOT NULL DEFAULT '', COMMENT='';
+ALTER TABLE `lh_abstract_survey` ADD INDEX `alias` (`alias`);
