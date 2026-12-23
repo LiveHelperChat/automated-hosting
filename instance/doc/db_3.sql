@@ -388,8 +388,6 @@ CREATE TABLE `lh_departament` (
   `online_hours_active` tinyint(1) NOT NULL,
   `inform_delay` int(11) NOT NULL,
   `inform_close` int(11) NOT NULL,
-  `xmpp_recipients` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `xmpp_group_recipients` text COLLATE utf8mb4_unicode_ci NOT NULL,
   `disabled` int(11) NOT NULL,
   `delay_lm` int(11) NOT NULL,
   `hidden` int(11) NOT NULL,
@@ -668,7 +666,6 @@ CREATE TABLE `lh_users` (
   `filepath` varchar(200) COLLATE utf8mb4_unicode_ci NOT NULL,
   `filename` varchar(200) COLLATE utf8mb4_unicode_ci NOT NULL,
   `skype` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `xmpp_username` varchar(200) COLLATE utf8mb4_unicode_ci NOT NULL,
   `time_zone` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
   `job_title` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
   `invisible_mode` tinyint(1) NOT NULL,
@@ -689,7 +686,6 @@ CREATE TABLE `lh_users` (
   PRIMARY KEY (`id`),
   KEY `hide_online` (`hide_online`),
   KEY `email` (`email`),
-  KEY `xmpp_username` (`xmpp_username`(191)),
   KEY `rec_per_req` (`rec_per_req`),
   KEY `disabled` (`disabled`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -761,9 +757,6 @@ INSERT INTO `lh_chat_config` (`identifier`, `value`, `type`, `explain`, `hidden`
 
 INSERT INTO `lh_chat_config` (`identifier`, `value`, `type`, `explain`, `hidden`) VALUES ('ignorable_ip',	'',	0,	'Which ip should be ignored in online users list, separate by comma',0);
 
-
-INSERT INTO `lh_chat_config` (`identifier`, `value`, `type`, `explain`, `hidden`) VALUES
-('xmp_data',	'a:9:{i:0;b:0;s:4:\"host\";s:15:\"talk.google.com\";s:6:\"server\";s:9:\"gmail.com\";s:8:\"resource\";s:6:\"xmpphp\";s:4:\"port\";s:4:\"5222\";s:7:\"use_xmp\";i:0;s:8:\"username\";s:0:\"\";s:8:\"password\";s:0:\"\";s:11:\"xmp_message\";s:77:\"You have a new chat request\r\n{messages}\r\nClick to accept a chat\r\n{url_accept}\";}',	0,	'XMP data',	1);
 
 INSERT INTO `lh_abstract_email_template` (`id`, `name`, `from_name`, `from_name_ac`, `from_email`, `from_email_ac`, `content`, `subject`, `subject_ac`, `reply_to`, `reply_to_ac`, `recipient`) VALUES
 (4,	'New chat request',	'Live support',	0,	'',	0,	'Hello,\r\n\r\nUser request data:\r\nName: {name}\r\nEmail: {email}\r\nPhone: {phone}\r\nDepartment: {department}\r\nIP: {ip}\r\n\r\nMessage:\r\n{message}\r\n\r\nURL of page from which user has send request:\r\n{url_request}\r\n\r\nClick to accept chat automatically\r\n{url_accept}\r\n\r\nSincerely,\r\nLive Support Team',	'New chat request',	0,	'',	0,	'');
@@ -2428,7 +2421,7 @@ CREATE TABLE `lh_departament_group_user_disabled` (
                                                       KEY `user_id` (`user_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-INSERT INTO `lh_chat_config` (`identifier`, `value`, `type`, `explain`, `hidden`) VALUES ('version_updates',	'367',	0,	'',	1);
+INSERT INTO `lh_chat_config` (`identifier`, `value`, `type`, `explain`, `hidden`) VALUES ('version_updates',	'371',	0,	'',	1);
 INSERT INTO `lh_chat_config` (`identifier`,`value`,`type`,`explain`,`hidden`) VALUES ('guardrails_enabled','0','0','Enable guardrails for operators and visitors','1');
 
 ALTER TABLE `lh_users` ADD INDEX `username` (`username`);
@@ -2639,3 +2632,8 @@ ALTER TABLE `lh_abstract_form` ADD `alias` varchar(50) NOT NULL DEFAULT '', COMM
 ALTER TABLE `lh_abstract_form` ADD INDEX `alias` (`alias`);
 ALTER TABLE `lh_abstract_survey` ADD `alias` varchar(50) NOT NULL DEFAULT '', COMMENT='';
 ALTER TABLE `lh_abstract_survey` ADD INDEX `alias` (`alias`);
+
+ALTER TABLE `lh_users_login` ADD INDEX `ip_type_ctime` (`ip`, `type`, `ctime`);
+
+ALTER TABLE `lh_chat_online_user` DROP INDEX `first_visit`, ADD INDEX `first_visit_last_visit` (`first_visit`,`last_visit`), ALGORITHM=INPLACE, LOCK=NONE;
+ALTER TABLE `lh_chat_online_user` DROP INDEX `last_visit_dep_id`, ADD INDEX `last_visit_dep_id_first_visit` (`last_visit`,`dep_id`,`first_visit`), ALGORITHM=INPLACE, LOCK=NONE;

@@ -80,7 +80,6 @@ class erLhcoreClassModelInstance {
                'speech_supported' => $this->speech_supported,
                'transfer_supported' => $this->transfer_supported,
                'operatorschat_supported' => $this->operatorschat_supported,
-               'xmpp_supported' => $this->xmpp_supported,
                'offline_supported' => $this->offline_supported,
                'sugarcrm_supported' => $this->sugarcrm_supported,
                'attr_int_1' => $this->attr_int_1,
@@ -91,8 +90,6 @@ class erLhcoreClassModelInstance {
                'attr_int_6' => $this->attr_int_6,
                'max_operators' => $this->max_operators,
                'one_per_account' => $this->one_per_account,
-               'full_xmpp_chat_supported' => $this->full_xmpp_chat_supported,
-               'full_xmpp_visitors_tracking' => $this->full_xmpp_visitors_tracking,
                'client_attributes' => $this->client_attributes,
                'expire_inform_status' => $this->expire_inform_status,
                'login_ip_security' => $this->login_ip_security,
@@ -600,7 +597,6 @@ class erLhcoreClassModelInstance {
    public $transfer_supported = 1;   
    public $operatorschat_supported = 1;
    public $chat_supported = 1;
-   public $xmpp_supported = 1;
    public $offline_supported = 1;
    public $sugarcrm_supported = 1;
    
@@ -640,8 +636,6 @@ class erLhcoreClassModelInstance {
    public $client_attributes = '';
    public $default_url = '';
    
-   public $full_xmpp_chat_supported = 1;
-   public $full_xmpp_visitors_tracking = 1;
    
    public $expire_inform_status = 0;
    public $is_remote = 0;

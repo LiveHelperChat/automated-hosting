@@ -395,11 +395,6 @@ $def->properties['operatorschat_supported']->columnName   = 'operatorschat_suppo
 $def->properties['operatorschat_supported']->propertyName = 'operatorschat_supported';
 $def->properties['operatorschat_supported']->propertyType = ezcPersistentObjectProperty::PHP_TYPE_INT;
 
-$def->properties['xmpp_supported'] = new ezcPersistentObjectProperty();
-$def->properties['xmpp_supported']->columnName   = 'xmpp_supported';
-$def->properties['xmpp_supported']->propertyName = 'xmpp_supported';
-$def->properties['xmpp_supported']->propertyType = ezcPersistentObjectProperty::PHP_TYPE_INT;
-
 $def->properties['offline_supported'] = new ezcPersistentObjectProperty();
 $def->properties['offline_supported']->columnName   = 'offline_supported';
 $def->properties['offline_supported']->propertyName = 'offline_supported';
@@ -449,16 +444,6 @@ $def->properties['max_operators'] = new ezcPersistentObjectProperty();
 $def->properties['max_operators']->columnName   = 'max_operators';
 $def->properties['max_operators']->propertyName = 'max_operators';
 $def->properties['max_operators']->propertyType = ezcPersistentObjectProperty::PHP_TYPE_INT;
-
-$def->properties['full_xmpp_chat_supported'] = new ezcPersistentObjectProperty();
-$def->properties['full_xmpp_chat_supported']->columnName   = 'full_xmpp_chat_supported';
-$def->properties['full_xmpp_chat_supported']->propertyName = 'full_xmpp_chat_supported';
-$def->properties['full_xmpp_chat_supported']->propertyType = ezcPersistentObjectProperty::PHP_TYPE_INT;
-
-$def->properties['full_xmpp_visitors_tracking'] = new ezcPersistentObjectProperty();
-$def->properties['full_xmpp_visitors_tracking']->columnName   = 'full_xmpp_visitors_tracking';
-$def->properties['full_xmpp_visitors_tracking']->propertyName = 'full_xmpp_visitors_tracking';
-$def->properties['full_xmpp_visitors_tracking']->propertyType = ezcPersistentObjectProperty::PHP_TYPE_INT;
 
 $def->properties['expire_inform_status'] = new ezcPersistentObjectProperty();
 $def->properties['expire_inform_status']->columnName   = 'expire_inform_status';

@@ -33,11 +33,8 @@ $modules = array(
     'speech_supported' => erTranslationClassLhTranslation::getInstance()->getTranslation('instance/edit','Speech supported'),
     'transfer_supported' => erTranslationClassLhTranslation::getInstance()->getTranslation('instance/edit','Chat transfer supported'),
     'operatorschat_supported' => erTranslationClassLhTranslation::getInstance()->getTranslation('instance/edit','Chat between operators supported'),
-    'xmpp_supported' => erTranslationClassLhTranslation::getInstance()->getTranslation('instance/edit','XMPP supported'),
     'offline_supported' => erTranslationClassLhTranslation::getInstance()->getTranslation('instance/edit','Offline supported'),
-    'full_xmpp_chat_supported' => erTranslationClassLhTranslation::getInstance()->getTranslation('instance/edit','Full XMPP chat supported'),
     'sugarcrm_supported' => erTranslationClassLhTranslation::getInstance()->getTranslation('instance/edit','SugarCRM supported'),
-    'full_xmpp_visitors_tracking' => erTranslationClassLhTranslation::getInstance()->getTranslation('instance/edit','Track online visitors in XMPP')
 );
 
 erLhcoreClassChatEventDispatcher::getInstance()->dispatch('instance.features_titles',array('features' => & $modules));
@@ -188,21 +185,12 @@ if (isset($_POST['RequestAction'])) {
         'cobrowse_forms_supported' => new ezcInputFormDefinitionElement(
             ezcInputFormDefinitionElement::OPTIONAL, 'boolean'
         ),
-        'xmpp_supported' => new ezcInputFormDefinitionElement(
-            ezcInputFormDefinitionElement::OPTIONAL, 'boolean'
-        ),
         'offline_supported' => new ezcInputFormDefinitionElement(
             ezcInputFormDefinitionElement::OPTIONAL, 'boolean'
         ),
         'sugarcrm_supported' => new ezcInputFormDefinitionElement(
             ezcInputFormDefinitionElement::OPTIONAL, 'boolean'
         ),
-        'full_xmpp_chat_supported' => new ezcInputFormDefinitionElement(
-            ezcInputFormDefinitionElement::OPTIONAL, 'boolean'
-        ),
-        'full_xmpp_visitors_tracking' => new ezcInputFormDefinitionElement(
-            ezcInputFormDefinitionElement::OPTIONAL, 'boolean'
-        )
     );
 
     
@@ -214,24 +202,12 @@ if (isset($_POST['RequestAction'])) {
         
     );
     
-    if ( $form->hasValidData( 'full_xmpp_chat_supported' ) && $form->full_xmpp_chat_supported == true ) {
-        $requestedModules[] = $modules['full_xmpp_chat_supported'];      
-    }
-    
-    if ( $form->hasValidData( 'full_xmpp_visitors_tracking' ) && $form->full_xmpp_visitors_tracking == true ) {
-        $requestedModules[] = $modules['full_xmpp_visitors_tracking'];      
-    }
-    
     if ( $form->hasValidData( 'previouschats_supported' ) && $form->previouschats_supported == true ) {
         $requestedModules[] = $modules['previouschats_supported'];      
     }
     
     if ( $form->hasValidData( 'sugarcrm_supported' ) && $form->sugarcrm_supported == true ) {
         $requestedModules[] = $modules['sugarcrm_supported'];      
-    }
-    
-    if ( $form->hasValidData( 'xmpp_supported' ) && $form->xmpp_supported == true ) {
-        $requestedModules[] = $modules['xmpp_supported'];      
     }
     
     if ( $form->hasValidData( 'offline_supported' ) && $form->offline_supported == true ) {

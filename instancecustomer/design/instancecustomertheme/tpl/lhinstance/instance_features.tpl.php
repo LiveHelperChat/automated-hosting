@@ -112,23 +112,11 @@
         </div>
         
         <div class="form-group col-xs-6">
-        	<label><input <?php echo $instance->xmpp_supported == 1 ? 'disabled checked="checked"' : ''?> type="checkbox" value="on" name="xmpp_supported" > <?php echo $modules_features['xmpp_supported']?></label>
-        </div>
-        
-        <div class="form-group col-xs-6">
         	<label><input <?php echo $instance->offline_supported == 1 ? 'disabled checked="checked"' : ''?> type="checkbox" value="on" name="offline_supported" > <?php echo $modules_features['offline_supported']?></label>
         </div>
         
         <div class="form-group col-xs-6">
         	<label><input <?php echo $instance->sugarcrm_supported == 1 ? 'disabled checked="checked"' : ''?> type="checkbox" value="on" name="sugarcrm_supported" > <?php echo $modules_features['sugarcrm_supported']?></label>
-        </div>
-        
-        <div class="form-group col-xs-6">
-        	<label><input <?php echo $instance->full_xmpp_chat_supported == 1 ? 'disabled checked="checked"' : ''?> type="checkbox" value="on" name="full_xmpp_chat_supported" > <?php echo $modules_features['full_xmpp_chat_supported']?></label>
-        </div>
-        
-        <div class="form-group col-xs-6">
-        	<label><input <?php echo $instance->full_xmpp_visitors_tracking == 1 ? 'disabled checked="checked"' : ''?> type="checkbox" value="on" name="full_xmpp_visitors_tracking" > <?php echo $modules_features['full_xmpp_visitors_tracking']?></label>
         </div>
         
         <?php include(erLhcoreClassDesign::designtpl('lhinstance/features_multiinclude.tpl.php'));?>
