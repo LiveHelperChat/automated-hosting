@@ -2637,3 +2637,4 @@ ALTER TABLE `lh_users_login` ADD INDEX `ip_type_ctime` (`ip`, `type`, `ctime`);
 
 ALTER TABLE `lh_chat_online_user` DROP INDEX `first_visit`, ADD INDEX `first_visit_last_visit` (`first_visit`,`last_visit`), ALGORITHM=INPLACE, LOCK=NONE;
 ALTER TABLE `lh_chat_online_user` DROP INDEX `last_visit_dep_id`, ADD INDEX `last_visit_dep_id_first_visit` (`last_visit`,`dep_id`,`first_visit`), ALGORITHM=INPLACE, LOCK=NONE;
+ALTER TABLE `lhc_mailconv_sent_copy` ADD `utime` int(11) unsigned NOT NULL DEFAULT '0', COMMENT='';
